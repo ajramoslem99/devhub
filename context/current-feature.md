@@ -20,4 +20,4 @@ Not Started
 
 <!-- Keep this updated. Earliest to latest -->
 
-- Project setup and boilerplate cleanup
+- Completed the initial Next.js and Tailwind CSS setup and removed the starter boilerplate (`74e6b9e`).
