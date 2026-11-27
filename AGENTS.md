@@ -1,3 +1,22 @@
+# DevHub
+A developer knowledge hub for snippets, commands, prompts, notes, images, links and custom types
+
+## Context Files
+Read the following to get the full context of the project : 
+- @context/project-overview.md
+- @context/coding-standard.md
+- @context/ai-interaction.md
+- @context/current-feature.md
+
+ 
+## Build and Development
+
+- `npm ci` installs dependencies from `package-lock.json`.
+- `npm run dev` starts the development server at `http://localhost:3000`.
+- `npm run lint` runs ESLint with Next.js Core Web Vitals and TypeScript rules.
+- `npm run build` creates a production build and checks TypeScript types.
+- `npm start` serves the production build after a successful build.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
