@@ -12,7 +12,7 @@ interface Collection {
   isFavorite: boolean;
 }
 
-interface Item {
+export interface Item {
   id: string;
   itemTypeId: (typeof itemTypes)[number]["id"];
   collectionIds: readonly (typeof collections)[number]["id"][];

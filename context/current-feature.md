@@ -6,7 +6,7 @@
 
 <!-- Not Started|In Progress|Completed -->
 
-Not Started
+Completed
 
 ## Goals
 
@@ -27,3 +27,8 @@ Not Started
   - Added a top bar with a display-only search field and **New Item** button.
   - Added `Sidebar` and `Main` as `<h2>` placeholder headings.
   - [Phase 1 spec](features/dashboard-phase-1-spec.md) · [Dashboard screenshot](screenshots/dashboard-ui-main.png)
+- Completed **Dashboard UI Phase 2**.
+  - Built a collapsible desktop sidebar with an icon toggle and a mobile drawer with a labeled menu control.
+  - Added native controls that work without JavaScript and CSS transitions that respect reduced-motion settings.
+  - Added links to item types and collections, with favorite and recent collections and a user avatar sourced from mock data.
+  - [Phase 2 spec](features/dashboard-phase-2-spec.md) · [Mock data](../src/lib/mock-data.ts)
