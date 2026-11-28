@@ -284,6 +284,14 @@ model StripeWebhookEvent {
 | 4. Paid launch | Stripe Checkout and portal, webhook sync, downgrade behavior, quotas and support rules | Replayed or out-of-order events do not grant stale access. Downgrades preserve existing user data. |
 | Later | Pro custom types, measured search improvements, optional Redis | Custom type slugs remain stable and user-scoped. |
 
+
+## Design References
+Refer to the screen below as a base a base ofthe dashboard ui.
+it does not have to be exact use it as a reference.
+
+- @context/screenshots/dashboard-ui-main.png
+- @context/screenshots/dashboard-ui-drawer.png
+
 ## 📚 References
 
 - [Next.js 16](https://nextjs.org/blog/next-16) · [React](https://react.dev/) · [Tailwind CSS v4](https://tailwindcss.com/blog/tailwindcss-v4) · [shadcn/ui](https://ui.shadcn.com/) · [Lucide icons](https://lucide.dev/icons/)
