@@ -1,36 +1,17 @@
-import {
-  Code,
-  File,
-  FolderOpen,
-  Image as ImageIcon,
-  Link as LinkIcon,
-  Sparkles,
-  Star,
-  StickyNote,
-  Terminal,
-  type LucideIcon,
-} from "lucide-react";
+import { FolderOpen, Star, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 
-import { collections, currentUser, items, itemTypes } from "@/lib/mock-data";
+import { collectionActivity, collectionsByActivity } from "@/lib/collection-activity";
+import { currentUser, items, itemTypes } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
-const typeIcons = { Code, File, Image: ImageIcon, Link: LinkIcon, Sparkles, StickyNote, Terminal };
-const collectionActivity = collections.map((collection) => {
-  const collectionItems = items.filter((item) => item.collectionIds.includes(collection.id));
-  const lastUpdated = collectionItems.reduce(
-    (latest, item) => Math.max(latest, Date.parse(item.updatedAt)),
-    0,
-  );
+import { itemTypeIcons } from "./item-type-appearance";
 
-  return { ...collection, count: collectionItems.length, lastUpdated };
-});
 const favorites = collectionActivity.filter((collection) => collection.isFavorite);
-const recent = collectionActivity
+const recent = collectionsByActivity
   .filter((collection) => !collection.isFavorite)
-  .sort((first, second) => second.lastUpdated - first.lastUpdated)
   .slice(0, 3);
 
 interface SidebarLinkProps {
@@ -83,7 +64,7 @@ function CollectionLinks({ collections, pathname, onNavigate }: CollectionLinksP
             icon={FolderOpen}
             detail={collection.isFavorite ? (
               <Star aria-hidden="true" className="size-3.5 fill-amber-400 text-amber-400" />
-            ) : collection.count}
+            ) : collection.items.length}
             active={pathname === href}
             onNavigate={onNavigate}
           />
@@ -121,7 +102,7 @@ export function DashboardSidebar({ onNavigate }: { onNavigate?: () => void }) {
                 key={type.id}
                 href={href}
                 label={type.name}
-                icon={typeIcons[type.icon]}
+                icon={itemTypeIcons[type.icon]}
                 iconColor={type.color}
                 detail={items.filter((item) => item.itemTypeId === type.id).length}
                 active={pathname === href}

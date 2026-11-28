@@ -32,3 +32,7 @@ Completed
   - Added native controls that work without JavaScript and CSS transitions that respect reduced-motion settings.
   - Added links to item types and collections, with favorite and recent collections and a user avatar sourced from mock data.
   - [Phase 2 spec](features/dashboard-phase-2-spec.md) · [Mock data](../src/lib/mock-data.ts)
+- Completed **Dashboard UI Phase 3**.
+  - Built the main dashboard with four mock-data stats cards, recent collection links, pinned items, and the 10 most recently updated items.
+  - Added a display-only **New Collection** button beside **New Item** in the responsive toolbar.
+  - [Phase 3 spec](features/dashboard-phase-3-spec.md) · [Dashboard screenshot](screenshots/dashboard-ui-main.png)

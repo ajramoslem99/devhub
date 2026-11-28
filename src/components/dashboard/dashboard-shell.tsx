@@ -123,7 +123,7 @@ export function DashboardShell({ children, toolbar }: DashboardShellProps) {
             <DashboardBrand />
             <DashboardMobileMenu />
           </div>
-          <div className="flex min-w-0 items-center justify-between gap-3 px-4 py-3 md:pr-6 md:pl-18">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 px-4 py-3 sm:flex-nowrap md:pr-6 md:pl-18">
             {toolbar}
           </div>
         </header>
