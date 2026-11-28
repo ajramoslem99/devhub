@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PayloadKind {
+  TEXT
+  URL
+  FILE
+}
+
+model User {
+  id               String               @id @default(cuid())
+  name             String?
+  email            String?              @unique
+  emailVerified    DateTime?
+  image            String?
+  passwordHash     String?
+  stripeCustomerId String?              @unique
+  accounts         Account[]
+  sessions         Session[]
+  subscription     BillingSubscription?
+  items            Item[]
+  customTypes      ItemType[]
+  collections      Collection[]
+  tags             Tag[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model ItemType {
+  id                 String       @id @default(cuid())
+  ownerId            String?
+  owner              User?        @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  slug               String
+  name               String
+  icon               String
+  color              String
+  payloadKind        PayloadKind
+  items              Item[]
+  defaultCollections Collection[]
+
+  // The initial migration also enforces unique system slugs where ownerId is null.
+  @@unique([ownerId, slug])
+}
+
+model Item {
+  id          String           @id @default(cuid())
+  ownerId     String
+  owner       User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  itemTypeId  String
+  itemType    ItemType         @relation(fields: [itemTypeId], references: [id], onDelete: Restrict)
+  title       String
+  description String?
+  content     String?
+  url         String?
+  language    String?
+  attachment  Attachment?
+  isFavorite  Boolean          @default(false)
+  isPinned    Boolean          @default(false)
+  lastUsedAt  DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  collections ItemCollection[]
+  tags        ItemTag[]
+
+  @@unique([ownerId, id])
+  @@index([ownerId, itemTypeId, updatedAt])
+  @@index([ownerId, updatedAt])
+  @@index([ownerId, lastUsedAt])
+  @@index([itemTypeId])
+}
+
+model Attachment {
+  itemId           String   @id
+  item             Item     @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  objectKey        String   @unique
+  originalFilename String
+  mediaType        String
+  sizeBytes        BigInt
+  createdAt        DateTime @default(now())
+}
+
+model Collection {
+  id            String           @id @default(cuid())
+  ownerId       String
+  owner         User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name          String
+  description   String?
+  isFavorite    Boolean          @default(false)
+  defaultTypeId String?
+  defaultType   ItemType?        @relation(fields: [defaultTypeId], references: [id], onDelete: SetNull)
+  items         ItemCollection[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([ownerId, id])
+  @@index([ownerId, updatedAt])
+  @@index([defaultTypeId])
+}
+
+model ItemCollection {
+  ownerId      String
+  itemId       String
+  collectionId String
+  addedAt      DateTime   @default(now())
+  item         Item       @relation(fields: [ownerId, itemId], references: [ownerId, id], onDelete: Cascade)
+  collection   Collection @relation(fields: [ownerId, collectionId], references: [ownerId, id], onDelete: Cascade)
+
+  @@id([ownerId, itemId, collectionId])
+  @@index([ownerId, collectionId, addedAt])
+}
+
+model Tag {
+  id             String    @id @default(cuid())
+  ownerId        String
+  owner          User      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name           String
+  normalizedName String
+  items          ItemTag[]
+
+  @@unique([ownerId, id])
+  @@unique([ownerId, normalizedName])
+}
+
+model ItemTag {
+  ownerId String
+  itemId  String
+  tagId   String
+  item    Item   @relation(fields: [ownerId, itemId], references: [ownerId, id], onDelete: Cascade)
+  tag     Tag    @relation(fields: [ownerId, tagId], references: [ownerId, id], onDelete: Cascade)
+
+  @@id([ownerId, itemId, tagId])
+  @@index([ownerId, tagId])
+}
+
+model BillingSubscription {
+  userId               String   @id
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeSubscriptionId String   @unique
+  stripePriceId        String
+  status               String
+  updatedAt            DateTime @updatedAt
+}
+
+model StripeWebhookEvent {
+  id          String   @id
+  processedAt DateTime @default(now())
+}

@@ -36,3 +36,8 @@ Completed
   - Built the main dashboard with four mock-data stats cards, recent collection links, pinned items, and the 10 most recently updated items.
   - Added a display-only **New Collection** button beside **New Item** in the responsive toolbar.
   - [Phase 3 spec](features/dashboard-phase-3-spec.md) · [Dashboard screenshot](screenshots/dashboard-ui-main.png)
+- Completed **Prisma + Neon PostgreSQL Setup**.
+  - Configured Prisma ORM 7.10.1 with pooled application queries and a direct connection for migrations and seeding.
+  - Applied the initial schema migration to Neon development, including the Auth.js models, ownership constraints, indexes, and cascading deletes.
+  - Seeded and verified the seven built-in item types. Added `scripts/test-db.ts` and the `db:studio` command.
+  - [Database setup spec](features/database-spec.md) · [Initial migration](../prisma/migrations/20261128191732_init/migration.sql)

@@ -24,6 +24,27 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 Set `DEVHUB_DEV_HOSTNAME` in `.env.development.local` to your computer's LAN IP or hostname. Use the hostname alone, without a scheme or port. Restart the dev server, then open `/dashboard` on the same host and port from the other device.
 
+## Database setup
+
+DevHub uses Prisma 7 with Neon PostgreSQL. Use Node.js 20.19 or later on the 20 line, 22.12 or later on the 22 line, or Node.js 24 or later. Copy `.env.example` to `.env.local` and fill in both URLs from the same Neon development branch. [Prisma 7 upgrade guide](https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7) · [Neon connection guide](https://neon.com/docs/guides/prisma)
+
+| Variable | Neon connection | Used by |
+| --- | --- | --- |
+| `DATABASE_URL` | Pooled, with `-pooler` in the host | The server-side Prisma client using `PrismaPg` over PostgreSQL TCP |
+| `DIRECT_URL` | Direct, with connection pooling off | Prisma Migrate and the system item type seed |
+
+Run `npm ci` to install dependencies and generate the client at `src/generated/prisma`. Apply migrations and seed the seven built-in item types with the following commands.
+
+```bash
+npx prisma migrate dev
+npx prisma db seed
+npx prisma migrate status
+```
+
+After schema changes, create and review a migration with `prisma migrate dev` and refresh the generated client with `npm run db:generate`. Prisma 7 runs generation and seeding as separate steps. For custom SQL, start with `prisma migrate dev --create-only`, review the SQL, then apply it in development. [Prisma Migrate workflow](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/development-and-production)
+
+For production, provide both URLs for the production Neon branch through your deployment environment. Run `npx prisma migrate deploy` and `npx prisma db seed` in the release step before starting the app. The seed uses stable IDs and can be run again.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
