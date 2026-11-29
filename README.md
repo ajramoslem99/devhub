@@ -41,6 +41,8 @@ npx prisma db seed
 npx prisma migrate status
 ```
 
+Run `npx prisma db seed -- --demo` to populate the dashboard collections in development. To preview this seeded data with `npm start`, set `DEVHUB_DEMO_COLLECTIONS=true` in the preview environment and point it at the seeded development database.
+
 After schema changes, create and review a migration with `prisma migrate dev` and refresh the generated client with `npm run db:generate`. Prisma 7 runs generation and seeding as separate steps. For custom SQL, start with `prisma migrate dev --create-only`, review the SQL, then apply it in development. [Prisma Migrate workflow](https://www.prisma.io/docs/orm/v7/prisma-migrate/workflows/development-and-production)
 
 For production, provide both URLs for the production Neon branch through your deployment environment. Run `npx prisma migrate deploy` and `npx prisma db seed` in the release step before starting the app. The seed uses stable IDs and can be run again.

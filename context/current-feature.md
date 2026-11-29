@@ -1,6 +1,6 @@
 # Current Feature
 
-**Demo database seed**
+**Dashboard Collections**
 
 ## Status
 
@@ -10,25 +10,15 @@ Completed
 
 ## Goals
 
-- Populate the development database using the [seed data specification](features/seed-spec.md).
-- Create the verified **Demo User** (`demo@devstash.io`) with a bcryptjs password hash at cost 12. The current schema represents Free access through the absence of a billing subscription.
-- Keep the seven built-in item types with their existing IDs, icons, colors, and payload kinds. The current schema identifies system types by a `null` owner.
-- Give the demo user five collections with 18 items and their collection memberships.
-
-| Collection | Sample items |
-| --- | --- |
-| React Patterns | 3 TypeScript snippets covering hooks, component patterns, and utilities |
-| AI Workflows | 3 prompts for code review, documentation, and refactoring |
-| DevOps | 1 snippet, 1 command, and 2 documentation links |
-| Terminal Commands | 4 commands covering Git, Docker, processes, and package management |
-| Design Resources | 4 links covering Tailwind CSS, component libraries, design systems, and icons |
+- Replace the mock data for Recent Collections in the main dashboard with data from Neon PostgreSQL using Prisma. See the [Dashboard Collections spec](features/dashboard-collections-spec.md).
+- Add collection data-fetching functions in `src/lib/db/collections.ts` and call them directly from the dashboard Server Component.
+- Keep the existing grid design and show up to six recent collections. Use the most common item type to determine each card's border color and show a small icon for each distinct type in the collection.
+- Update the Collections stat to show the total number of collections from the database.
 
 ## Notes
 
-- Run `npx prisma db seed -- --demo` against the migrated development database to add the demo records. The plain `npx prisma db seed` command seeds the system types.
-- Open `npm run db:studio` and inspect `User`, `Collection`, `Item`, and `ItemCollection`. The dashboard still reads its existing mock data.
-- Run `node --import tsx scripts/test-db.ts` to display the demo collections and items using the pooled `DATABASE_URL`.
-- The fixtures intentionally give the Free demo user five collections for development. Seed writes use stable IDs so reruns avoid duplicate demo records.
+- The item sections below the collection grid are deferred to a later phase.
+- Use the [dashboard screenshot](screenshots/dashboard-ui-main.png) as a visual reference if needed.
 
 ## History
 
@@ -59,3 +49,7 @@ Completed
   - Added an opt-in seed for a verified Free demo user, five collections, and 18 items with their memberships.
   - Verified the records on Neon development, including the password hash, item types, and repeatable seed runs.
   - [Seed data spec](features/seed-spec.md) · [Seed script](../prisma/seed.ts)
+- Completed **Dashboard Collections**.
+  - Connected the recent collection cards and both collection counts to Neon through Prisma. Cards show member counts, type icons, and an accent based on the dominant type.
+  - Rendered cards in the initial HTML and added a retry action for database failures. Verified all five seeded cards and both counts in the browser with JavaScript enabled and disabled.
+  - [Dashboard Collections spec](features/dashboard-collections-spec.md) · [Collection queries](../src/lib/db/collections.ts)

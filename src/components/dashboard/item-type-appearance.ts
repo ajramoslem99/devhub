@@ -13,3 +13,21 @@ export const itemTypeBorders = {
   images: "border-l-[#ec4899]/80",
   links: "border-l-[#10b981]/80",
 } satisfies Record<Item["itemTypeId"], string>;
+
+const itemTypeBordersByColor = new Map([
+  ["#3b82f6", itemTypeBorders.snippets],
+  ["#8b5cf6", itemTypeBorders.prompts],
+  ["#f97316", itemTypeBorders.commands],
+  ["#fde047", itemTypeBorders.notes],
+  ["#6b7280", itemTypeBorders.files],
+  ["#ec4899", itemTypeBorders.images],
+  ["#10b981", itemTypeBorders.links],
+]);
+
+export function getItemTypeBorder(color: string) {
+  return itemTypeBordersByColor.get(color.toLowerCase());
+}
+
+export function getItemTypeIcon(icon: string) {
+  return Object.hasOwn(itemTypeIcons, icon) ? itemTypeIcons[icon as keyof typeof itemTypeIcons] : File;
+}
